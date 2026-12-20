@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#ffffff"/>
+  <text x="600" y="44" text-anchor="middle" font-size="27" font-weight="700" fill="#1a202c">Kalman Filter Sensor Fusion — Predict, Then Correct</text>
+  <text x="600" y="72" text-anchor="middle" font-size="15" fill="#4a5568">One noisy position sensor + a motion model &#8594; position AND velocity, 42% less error than the raw sensor</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Real world ===== -->
+  <rect x="40" y="110" width="300" height="300" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="190" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">REAL WORLD (hidden)</text>
+
+  <rect x="70" y="165" width="240" height="86" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="190" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#7c2d12">Moving object</text>
+  <text x="190" y="222" text-anchor="middle" font-size="13.5" fill="#9a3412">starts 8 m/s, random pushes</text>
+  <text x="190" y="241" text-anchor="middle" font-size="13.5" fill="#9a3412">true position + velocity</text>
+
+  <rect x="70" y="290" width="240" height="86" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="190" y="323" text-anchor="middle" font-size="17" font-weight="700" fill="#7c2d12">Noisy sensor</text>
+  <text x="190" y="347" text-anchor="middle" font-size="13.5" fill="#9a3412">GPS-like, 1 reading / second</text>
+  <text x="190" y="366" text-anchor="middle" font-size="13.5" fill="#9a3412">noise std 4 m  (r = 16)</text>
+
+  <line x1="190" y1="251" x2="190" y2="288" stroke="#2d3748" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Kalman filter ===== -->
+  <rect x="430" y="110" width="380" height="300" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="620" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">KALMAN FILTER (1 Hz loop)</text>
+
+  <rect x="465" y="165" width="310" height="86" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="620" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">1 &#183; PREDICT</text>
+  <text x="620" y="220" text-anchor="middle" font-size="13.5" fill="#1e40af">position += velocity &#215; dt</text>
+  <text x="620" y="239" text-anchor="middle" font-size="13.5" fill="#1e40af">uncertainty P grows by q = 0.5</text>
+
+  <rect x="465" y="290" width="310" height="86" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="620" y="321" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">2 &#183; UPDATE</text>
+  <text x="620" y="345" text-anchor="middle" font-size="13.5" fill="#1e40af">gain K = P / (P + r) &#8594; settles at 0.37</text>
+  <text x="620" y="364" text-anchor="middle" font-size="13.5" fill="#1e40af">blend prediction with reading; fix velocity too</text>
+
+  <line x1="620" y1="251" x2="620" y2="288" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <path d="M 465 333 L 415 333 L 415 208 L 463 208" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <text x="405" y="275" text-anchor="middle" font-size="13" fill="#1e40af" transform="rotate(-90 405 275)">repeat every second</text>
+
+  <!-- sensor -> update -->
+  <path d="M 310 333 L 463 333" fill="none" stroke="#2d3748" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="386" y="320" text-anchor="middle" font-size="13" fill="#2d3748">reading z</text>
+
+  <!-- ===== Output ===== -->
+  <rect x="880" y="110" width="290" height="300" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1025" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">ESTIMATE (output)</text>
+
+  <rect x="905" y="165" width="240" height="86" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1025" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">Position + velocity</text>
+  <text x="1025" y="222" text-anchor="middle" font-size="13.5" fill="#166534">velocity never measured,</text>
+  <text x="1025" y="241" text-anchor="middle" font-size="13.5" fill="#166534">yet estimated from the model</text>
+
+  <rect x="905" y="290" width="240" height="86" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1025" y="323" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">RMSE 2.31 m</text>
+  <text x="1025" y="347" text-anchor="middle" font-size="13.5" fill="#166534">vs 4.00 m raw sensor</text>
+  <text x="1025" y="366" text-anchor="middle" font-size="13.5" fill="#166534">42% less error, same readings</text>
+
+  <path d="M 810 333 L 845 333 L 845 208 L 903 208" fill="none" stroke="#2d3748" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Bottom chart: RMSE comparison ===== -->
+  <text x="40" y="465" font-size="17" font-weight="700" fill="#1a202c">Measured error on the same 600-step track (RMSE, metres — lower is better)</text>
+
+  <text x="40" y="505" font-size="14.5" fill="#2d3748">Kalman filter</text>
+  <rect x="230" y="488" width="92" height="24" rx="4" fill="#16a34a"/>
+  <text x="332" y="505" font-size="14.5" font-weight="700" fill="#166534">2.31</text>
+
+  <text x="40" y="545" font-size="14.5" fill="#2d3748">Raw sensor</text>
+  <rect x="230" y="528" width="160" height="24" rx="4" fill="#ea580c"/>
+  <text x="400" y="545" font-size="14.5" font-weight="700" fill="#9a3412">4.00</text>
+
+  <text x="40" y="585" font-size="14.5" fill="#2d3748">Moving average (5)</text>
+  <rect x="230" y="568" width="730" height="24" rx="4" fill="#a0aec0"/>
+  <text x="970" y="585" font-size="14.5" font-weight="700" fill="#4a5568">24.37 — smoothing lags ~2 s behind a moving target</text>
+
+  <text x="40" y="640" font-size="13.5" fill="#4a5568">Legend:  orange = real world / sensor   &#183;   blue = filter loop (predict &#8594; update)   &#183;   green = estimate out.   q = model distrust, r = sensor noise variance, K = blend weight.</text>
+  <text x="40" y="664" font-size="13.5" fill="#4a5568">Warning from the sweep: q too small (over-trusting the model) is catastrophic — RMSE 12.33 m at q = 0.001, worse than no filter at all.</text>
+</svg>
